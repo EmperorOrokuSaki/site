@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { Github, Linkedin, Mail, Film, Menu, X, Youtube } from 'lucide-svelte';
 	import {
 		ThemeToggle,
@@ -15,7 +16,7 @@
 	interface Props {
 		data: {
 			asciiArt: string;
-			posts: Array<{ slug: string; title: string; date: string; excerpt: string; tags: string[] }>;
+			posts: Array<{ slug: string; title: string; date: string; excerpt: string; tags: string[]; url?: string }>;
 		};
 	}
 
@@ -151,7 +152,8 @@
 								<time datetime={post.date}>{post.date}</time>
 							</div>
 							<h3 class="text-theme-secondary mb-2">
-								<a href="/writings/{post.slug}" class="hover:underline">{post.title}</a>
+								<a href={post.url ?? `${base}/writings/${post.slug}`} class="hover:underline">{post.title}</a>
+								{#if post.url}<span class="text-xs text-theme-muted"> ↗ Mirage</span>{/if}
 							</h3>
 							<p class="text-xs mb-4">{post.excerpt}</p>
 							<div class="flex flex-wrap gap-2">
@@ -164,7 +166,7 @@
 				</div>
 				<div class="mt-4 text-center">
 					<a
-						href="/writings"
+						href={`${base}/writings`}
 						class="inline-block border border-theme px-4 py-2 hover:bg-gray-400 hover:text-gray-900 dark:hover:bg-green-700 dark:hover:text-black transition-colors"
 					>
 						ls --all

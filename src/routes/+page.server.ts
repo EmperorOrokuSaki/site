@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { getAllPosts } from '$lib/server/posts';
+import { getWritingEntries } from '$lib/server/posts';
 
 export async function load() {
 	let asciiArt = '';
@@ -11,6 +11,6 @@ export async function load() {
 
 	return {
 		asciiArt,
-		posts: getAllPosts()
+		posts: getWritingEntries()
 	};
 }

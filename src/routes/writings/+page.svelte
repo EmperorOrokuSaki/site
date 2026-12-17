@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { ArrowLeft, Clock } from 'lucide-svelte';
 	import { ThemeToggle } from '$lib/components';
 	import { siteData } from '$lib/data/site';
@@ -12,6 +13,7 @@
 				excerpt: string;
 				tags: string[];
 				readingTime: number;
+				url?: string;
 			}>;
 		};
 	}
@@ -95,7 +97,8 @@
 								</div>
 							</div>
 							<h2 class="text-base sm:text-lg text-theme-secondary mb-1 sm:mb-2">
-								<a href="/writings/{post.slug}" class="hover:underline">{post.title}</a>
+								<a href={post.url ?? `${base}/writings/${post.slug}`} class="hover:underline">{post.title}</a>
+								{#if post.url}<span class="text-xs text-theme-muted"> ↗ Mirage</span>{/if}
 							</h2>
 							<p class="text-xs sm:text-sm mb-3 sm:mb-4">{post.excerpt}</p>
 							<div class="flex flex-wrap gap-1 sm:gap-2">
@@ -104,8 +107,8 @@
 								{/each}
 							</div>
 							<div class="mt-3 sm:mt-4 text-right">
-								<a href="/writings/{post.slug}" class="text-theme-secondary hover:text-theme-primary text-xs sm:text-sm">
-									Read more →
+								<a href={post.url ?? `${base}/writings/${post.slug}`} class="text-theme-secondary hover:text-theme-primary text-xs sm:text-sm">
+									{post.url ? 'Read on Mirage ↗' : 'Read more →'}
 								</a>
 							</div>
 						</div>
