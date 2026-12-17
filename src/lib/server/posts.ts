@@ -82,6 +82,21 @@ export function getAllPosts(): PostMeta[] {
 	}
 }
 
+export function getWritingEntries(): (PostMeta & { url?: string })[] {
+	const miragePosts = [
+		{ slug: 'mirage-open-beta-zk-escrows-and-encrypted-workspaces', title: 'Mirage Open Beta: ZK Escrows and Encrypted Workspaces', date: '2026-12-16',
+			excerpt: 'Introducing Mirage’s zero-knowledge settlement and encrypted workspaces.', tags: ['Mirage'], readingTime: 6,
+			url: 'https://www.mirageprivacy.com/blog/mirage-open-beta-zk-escrows-and-encrypted-workspaces/' },
+		{ slug: 'mirage-researcher-grants', title: 'Mirage Researcher Grants for Independent Privacy Research', date: '2026-04-23',
+			excerpt: 'Grants for independent researchers to study Mirage’s privacy guarantees.', tags: ['Mirage'], readingTime: 3,
+			url: 'https://www.mirageprivacy.com/blog/mirage-researcher-grants/' },
+		{ slug: 'introducing-mirage', title: 'Introducing Mirage', date: '2025-08-14',
+			excerpt: 'Why we built Mirage for private stablecoin payments on Ethereum.', tags: ['Mirage'], readingTime: 3,
+			url: 'https://www.mirageprivacy.com/blog/introducing-mirage/' }
+	];
+	return [...getAllPosts(), ...miragePosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
 export function getPost(slug: string) {
 	// Try exact filename first, then search by slugified name
 	try {
